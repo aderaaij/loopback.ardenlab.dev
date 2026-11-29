@@ -264,21 +264,6 @@ code {
   gap: 12px;
   margin-top: 32px;
 }
-/* Under the hero's buttons: how to get into the demo. */
-.demo-note {
-  margin: 16px 0 0;
-  max-width: 62ch;
-  font-size: 14.5px;
-  color: var(--text-secondary);
-}
-.demo-note code {
-  font-family: var(--mono);
-  font-size: 0.92em;
-  color: var(--text);
-  background: var(--surface-tile);
-  border-radius: 6px;
-  padding: 2px 6px;
-}
 .button {
   display: inline-flex;
   align-items: center;
