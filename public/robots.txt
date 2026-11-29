@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loopback.ardenlab.dev/sitemap-index.xml

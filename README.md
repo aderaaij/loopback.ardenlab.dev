@@ -57,6 +57,11 @@ the app repository (`AppStore/raw/`, 1320 × 2868); its `AppStore/README.md` exp
 to retake them. The device frame, Dynamic Island and buttons are CSS, so a new capture
 only needs to replace the file.
 
+`public/og.png` (1200 × 630) is the picture a chat app or social site shows beside a link
+to any page here. It is a copy of `AppStore/social/og.png` in the app repository, which
+`AppStore/render-social.sh` draws from the same captures, so copy it over again after a
+retake. `src/layouts/Base.astro` names it in every page's head.
+
 The clips in `public/video/` are stock footage from [Mixkit](https://mixkit.co), used
 under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Mixkit
 also lists clips under a Restricted License that allows personal use only, so check the
@@ -83,6 +88,10 @@ play only while on screen, and not at all under `prefers-reduced-motion` or with
 saving on, where the poster shows instead.
 
 ## Notes
+
+- `sitemap-index.xml` is written at build time by `@astrojs/sitemap` and lists every
+  page except `/connect/`; `public/robots.txt` points crawlers at it. Cloudflare puts
+  its own rules above that file when it serves it.
 
 - The privacy policy has to stay consistent with the app's `PrivacyInfo.xcprivacy` and
   its App Privacy answers in App Store Connect. Update the effective date when the
