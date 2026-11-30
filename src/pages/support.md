@@ -7,7 +7,7 @@ label: Loopback – Running Coach for iOS
 heading: Support
 ---
 
-<div class="summary"><p>Loopback is a client for a server you host yourself. If you don't have a Loopback Server yet, start with the <a href="https://github.com/aderaaij/loopback-training-server#quick-start">server quick start</a>. The app cannot be used without one.</p></div>
+<div class="summary"><p>Loopback is a client for a server you host yourself. If you don't have a Loopback Server yet, start with the <a href="/docs/">setup guide</a>. The app cannot be used without one.</p></div>
 
 ## Report a problem or ask a question
 
@@ -15,6 +15,8 @@ Loopback is maintained by one person in the open, and support happens on GitHub:
 
 - [App issues](https://github.com/aderaaij/loopback-training-app/issues), for anything in the iPhone app: sign-in, syncing, Apple Health, Apple Watch workouts.
 - [Server issues](https://github.com/aderaaij/loopback-training-server/issues), for installing or running the server, the dashboard, or connecting an AI assistant.
+
+Installing and running the server is covered step by step in the [documentation](/docs/), which has its own [troubleshooting page](/docs/troubleshooting/).
 
 It helps to include your iOS version, the app version and your server version. Please leave out health data, server addresses and passwords, since issues are public.
 
@@ -69,7 +71,7 @@ The app does not create accounts. Whoever runs your Loopback Server creates one 
 
 ### The app says my server is out of date
 
-Newer app features need a newer server. Update the server image and restart it; the [server README](https://github.com/aderaaij/loopback-training-server) covers upgrading.
+Newer app features need a newer server. Update the server image and restart it; [Upgrading](/docs/upgrading/) has the commands.
 
 ### How do I delete my data?
 

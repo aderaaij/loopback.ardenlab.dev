@@ -1,0 +1,131 @@
+---
+import "../styles/docs.css";
+import { groups, locate } from "../docs/nav";
+import Base from "./Base.astro";
+
+// Layout for the pages under /docs/. Each is a Markdown file whose frontmatter gives
+// `title` (the page heading), `description` (shown under it and used for search engines)
+// and `path`. Where the page sits in the sidebar comes from src/docs/nav.ts.
+const { frontmatter, headings = [], file } = Astro.props;
+const { title, description, path } = frontmatter;
+const { group, step, previous, next } = locate(path);
+
+const sections = headings.filter((heading: { depth: number }) => heading.depth === 2);
+const source = typeof file === "string" && file.includes("/src/pages/") ? file.slice(file.indexOf("/src/pages/") + 1) : undefined;
+const repo = "https://github.com/aderaaij/loopback.ardenlab.dev";
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<Base title={`${title} – Loopback docs`} description={description} path={path} wide>
+  <div class="wrap docs">
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="docs-menu">
+        <summary>
+          <span>Documentation</span>
+          <span class="docs-menu-current">{title}</span>
+        </summary>
+        {
+          groups.map((g) => (
+            <section>
+              <h2>{g.title}</h2>
+              <ol class:list={{ lane: g.steps }}>
+                {g.pages.map((page, i) => (
+                  <li
+                    class:list={{
+                      passed: g === group && g.steps && step !== undefined && i + 1 < step.number,
+                    }}
+                  >
+                    <a href={page.href} aria-current={page.href === path ? "page" : undefined}>
+                      {g.steps && <span class="stop">{pad(i + 1)}</span>}
+                      <span>{page.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </details>
+      <script is:inline>
+        // The list is a closed menu on a phone and an open sidebar on a wide screen.
+        (() => {
+          const menu = document.currentScript.previousElementSibling;
+          const wide = matchMedia("(min-width: 900px)");
+          const sync = () => (menu.open = wide.matches);
+          sync();
+          wide.addEventListener("change", sync);
+        })();
+      </script>
+    </nav>
+
+    <main class="doc docs-article">
+      <p class="label">{step ? `${group?.title} · Step ${step.number} of ${step.of}` : group?.title}</p>
+      <h1>{title}</h1>
+      {description && <p class="docs-lede">{description}</p>}
+
+      <div class="docs-body"><slot /></div>
+
+      <nav class="docs-pager" aria-label="Previous and next page">
+        {
+          previous ? (
+            <a class="previous" href={previous.href}>
+              <small>Previous</small>
+              {previous.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a class="next" href={next.href}>
+              <small>Next</small>
+              {next.title}
+            </a>
+          )
+        }
+      </nav>
+
+      <p class="docs-feedback">
+        Something wrong or missing on this page?{" "}
+        {source && <a href={`${repo}/edit/main/${source}`}>Edit it on GitHub</a>}
+        {source && " or "}
+        <a href="https://github.com/aderaaij/loopback-training-server/issues">open an issue</a>.
+      </p>
+    </main>
+
+    {
+      sections.length > 1 && (
+        <nav class="docs-toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            {sections.map((heading: { slug: string; text: string }) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+
+  <script>
+    // A "Copy" button on every block of commands or configuration.
+    for (const block of document.querySelectorAll<HTMLPreElement>(".docs-body pre")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy";
+      button.textContent = "Copy";
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(block.querySelector("code")?.innerText ?? "");
+        button.textContent = "Copied";
+        setTimeout(() => (button.textContent = "Copy"), 1600);
+      });
+      const frame = document.createElement("div");
+      frame.className = "code";
+      block.replaceWith(frame);
+      frame.append(block, button);
+    }
+  </script>
+</Base>

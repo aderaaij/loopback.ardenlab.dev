@@ -88,6 +88,11 @@ a:focus-visible {
   padding: 0 var(--gutter);
 }
 
+/* The documentation has a sidebar and a contents column beside the text. */
+.wide .wrap {
+  max-width: 1240px;
+}
+
 /* ---------- header / footer ---------- */
 
 .site-header {
@@ -127,8 +132,14 @@ a:focus-visible {
   color: var(--text-secondary);
   text-decoration: none;
 }
+/* Four links do not fit beside the name on a small phone; Privacy is in the footer too. */
+@media (max-width: 460px) {
+  .site-nav a[href="/privacy/"] {
+    display: none;
+  }
+}
 .site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   color: var(--text);
 }
 

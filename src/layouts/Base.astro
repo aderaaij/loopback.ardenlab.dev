@@ -10,9 +10,19 @@ interface Props {
   shareTitle?: string;
   shareDescription?: string;
   footer?: boolean;
+  /** A wider page, for the documentation's sidebar and contents column. */
+  wide?: boolean;
 }
 
-const { title, description, path, shareTitle = title, shareDescription = description, footer = true } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  shareTitle = title,
+  shareDescription = description,
+  footer = true,
+  wide = false,
+} = Astro.props;
 const canonical = path ? new URL(path, Astro.site).href : undefined;
 // The picture on that card: public/og.png, 1200 × 630.
 const shareImage = new URL("/og.png", Astro.site).href;
@@ -20,8 +30,11 @@ const shareImage = new URL("/og.png", Astro.site).href;
 const app = "https://github.com/aderaaij/loopback-training-app";
 const server = "https://github.com/aderaaij/loopback-training-server";
 
+const inDocs = path?.startsWith("/docs/");
+
 const footerLinks = [
   { href: "/", text: "Home" },
+  { href: "/docs/", text: "Docs" },
   { href: "/support/", text: "Support" },
   { href: "/privacy/", text: "Privacy" },
 ].filter((link) => link.href !== path);
@@ -62,10 +75,11 @@ const footerLinks = [
       }
     </script>
   </head>
-  <body>
+  <body class:list={{ wide }}>
     <header class="wrap site-header">
       <a class="brand" href="/"><img src="/logo.svg" alt="" width="774" height="346" />Loopback</a>
       <nav class="site-nav" aria-label="Site">
+        <a href="/docs/" aria-current={inDocs ? (path === "/docs/" ? "page" : "true") : undefined}>Docs</a>
         <a href="/support/" aria-current={path === "/support/" ? "page" : undefined}>Support</a>
         <a href="/privacy/" aria-current={path === "/privacy/" ? "page" : undefined}>Privacy</a>
         <a href={app}>GitHub</a>

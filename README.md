@@ -1,7 +1,8 @@
 # loopback.ardenlab.dev
 
 The website for [Loopback – Running Coach](https://github.com/aderaaij/loopback-training-app):
-landing page, [privacy policy](https://loopback.ardenlab.dev/privacy/) and
+landing page, [documentation](https://loopback.ardenlab.dev/docs/),
+[privacy policy](https://loopback.ardenlab.dev/privacy/) and
 [support](https://loopback.ardenlab.dev/support/).
 
 An [Astro](https://astro.build) site that builds to static HTML in `dist/`. No UI
@@ -25,6 +26,28 @@ script using [Motion](https://motion.dev).
   that file the JSON content type it has no extension to ask for. The page itself is
   for a phone without the app. It must not read the part of the link after the `#`:
   that part holds a server address and a one-time code, and stays in the browser.
+
+## Documentation
+
+The pages under `/docs/` are Markdown files in `src/pages/docs/`, rendered through
+`src/layouts/Docs.astro` and styled by `src/styles/docs.css`. They cover the whole
+product (server, app and assistant), which is why they live here and not in one of the
+other repositories.
+
+- `src/docs/nav.ts` is the table of contents. The sidebar, the previous and next links
+  and the "Step 2 of 6" line all come from it. To add a page, write the Markdown file
+  and add a line there; a page that is not listed still builds, but nothing links to it.
+- Frontmatter: `layout`, `title` (the heading), `description` (shown under the heading
+  and used by search engines) and `path` (the page's address, with both slashes).
+- The setup steps each end with a "Check it worked" box. Three kinds of box exist:
+  `<div class="check">`, `<div class="note">` and `<div class="warn">`. Leave a blank
+  line after the opening tag and before the closing one, or the Markdown inside is not
+  rendered.
+- Screenshots of the dashboard are in `src/assets/docs/`, taken from a throwaway server
+  opened under the name `loopback.example.com`, so no real address is in them.
+- The pages describe the server as its README and code do. When the server changes how
+  it is installed, reached or connected, the page here changes with it. Check a command
+  or the name of a button against a running server before writing it down.
 
 ## Develop
 
