@@ -34,7 +34,7 @@ docker compose logs app
 
 **The health check says `"database":"error"`.** The server runs and cannot reach PostgreSQL. `docker compose logs db` shows whether the database started. If you changed `POSTGRES_PASSWORD` in `.env` after the first start, change it back: the database keeps the password it was created with.
 
-**The log says it cannot locate a revision.** The database was changed by a newer version than the one that is running. Set `IMAGE_TAG` to the newer version again, or [go back properly](/docs/upgrading/#going-back).
+**The log says it cannot locate a revision.** The database was changed by a newer version than the one that is running. Set `IMAGE_TAG` to the newer version again, or [go back properly](/docs/upgrading/#going-back). Do one or the other soon: the server restarts in a loop until you do, and older versions write a backup at every restart.
 
 **I lost the admin password.** Set a new one from the server machine:
 
