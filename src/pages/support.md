@@ -22,11 +22,27 @@ If you would rather not post publicly, email [loopback@ardenlab.dev](mailto:loop
 
 ## Common questions
 
+### What I need before I start
+
+Loopback connects to a server that someone runs, often at home. Whoever runs yours gives you an invitation link, and these have to be in place before that link opens:
+
+- **An iPhone with Loopback on it**, from the [TestFlight beta](https://testflight.apple.com/join/fV73tucs).
+- **A way to the server from each device you use.** That is the phone, and a computer if you open the invitation or approve an AI assistant there. Ask whoever runs the server which of these applies:
+  - A public address (most servers with a domain name of their own): nothing more.
+  - Tailscale (the address ends in `.ts.net` or starts with `100.`): the Tailscale app installed, signed in with the account that was invited to the network, and switched on.
+  - Another VPN, such as WireGuard or ZeroTier: that VPN set up on the device and switched on.
+  - A home network only: your device on that network. The app then syncs only while you are there.
+- **For an AI coach** (optional): an assistant such as Claude, which you connect from the server's dashboard once your account exists.
+
+If the invitation link does not load at all, it is the second point: the page behind the link is on the server, so a device that cannot reach the server shows nothing, not even an error from Loopback.
+
 ### The app can't reach my server
 
 - Check the scheme in the sign-in screen. Choose `http` or `https` to match how your server is exposed, and include the port if it isn't the default, for example `8001`.
 - On a home network, iOS asks for permission to find devices on your local network the first time. If you declined, turn it on in iOS Settings → Privacy & Security → Local Network → Loopback.
 - On a VPN or tailnet, make sure the phone is connected to it. Open the server's dashboard address in Safari on the phone to confirm it is reachable.
+- If the address starts with `https` and the server made its own certificate, the phone has to trust that certificate before the app connects. Whoever runs the server knows whether that applies: a certificate from Let's Encrypt, Tailscale or Cloudflare needs nothing.
+- On Tailscale, being connected is not always enough. A tailnet can have rules about which device reaches what, and then the phone needs one for the server's address and port (for example `8443`). If Tailscale is on and the address still does not open, ask whoever runs the server to check the tailnet's access controls. The same goes for the page an AI assistant sends you to when you connect it: that can be another address than the dashboard's, with a rule of its own.
 
 ### Connecting with a QR code
 
