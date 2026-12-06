@@ -15,7 +15,7 @@ docker compose pull
 docker compose up -d
 ```
 
-`git pull` updates the Compose files, `docker compose pull` fetches the new image, and `up -d` restarts the server on it. Changes to the database are made as the server starts, and when there are any it writes a backup first.
+`git pull` updates the Compose files, `docker compose pull` fetches the new image, and `up -d` restarts the server on it. Changes to the database are made as the server starts, and when there are any it writes a backup first, named `…-premigrate.sql.gz`.
 
 <div class="check">
 
@@ -60,7 +60,7 @@ The app checks the server's version when it connects. If a feature in the app ne
 
 Going back is not upgrading in reverse. After a release that changed the database, an older version refuses to start on it, and its log says it cannot locate a revision. So setting `IMAGE_TAG` back is not enough:
 
-1. Stop the server and put back the backup from before the upgrade. The server made one by itself, right before it changed the database:
+1. Stop the server and put back the backup from before the upgrade. The server made one by itself, right before it changed the database: the file in the backup directory whose name ends in `-premigrate.sql.gz`, with the date and time of the upgrade in its name. Use that one as `<dump>`:
 
    ```bash
    docker compose stop app
@@ -77,5 +77,11 @@ Going back is not upgrading in reverse. After a release that changed the databas
    ```
 
 Do it in this order. If the newer version starts on the restored database, it changes it again.
+
+<div class="warn">
+
+**Do not leave the older version running on the newer database.** It cannot start, so Docker restarts it over and over. Versions up to 0.1.38 also write another `-premigrate` dump at every one of those restarts. Each is a copy of the newer database, and each pushes your oldest dump out once there are more than `BACKUP_KEEP`, so in time the one you need is gone. If the backup directory holds several `-premigrate` files, take the one from the time of the upgrade, not the newest.
+
+</div>
 
 Everything stored after the upgrade is lost with that restore.
