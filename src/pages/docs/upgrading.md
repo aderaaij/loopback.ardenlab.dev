@@ -80,7 +80,7 @@ Do it in this order. If the newer version starts on the restored database, it ch
 
 <div class="warn">
 
-**Do not leave the older version running on the newer database.** It cannot start, so Docker restarts it over and over. Versions up to 0.1.36 also write another `-premigrate` dump at every one of those restarts. Each is a copy of the newer database, and each pushes your oldest dump out once there are more than `BACKUP_KEEP`, so in time the one you need is gone. If the backup directory holds several `-premigrate` files, take the one from the time of the upgrade, not the newest.
+**Do not leave the older version running on the newer database.** It cannot start, so Docker restarts it over and over. Versions up to 0.1.38 also write another `-premigrate` dump at every one of those restarts. Each is a copy of the newer database, and each pushes your oldest dump out once there are more than `BACKUP_KEEP`, so in time the one you need is gone. If the backup directory holds several `-premigrate` files, take the one from the time of the upgrade, not the newest.
 
 </div>
 
