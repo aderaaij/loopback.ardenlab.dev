@@ -5,7 +5,7 @@ description: What the Loopback iOS app reads from Apple Health, where it sends i
 path: /privacy/
 label: Loopback – Running Coach for iOS
 heading: Privacy Policy
-effective: 7 December 2026
+effective: 14 December 2026
 ---
 
 <div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking.</p></div>
@@ -41,6 +41,15 @@ Instead of typing, you can connect the app by scanning the QR code your server's
 - **Camera:** the app uses the camera only while that scanner is open, and only to read the code. It takes no photos or video, and nothing from the camera is stored or sent anywhere.
 - **What the code holds:** your server's address, your username and a one-time code. The app shows you the address and the account, and when you confirm, sends the one-time code to your server to sign in. As with a password, the access token your server returns is stored in the iOS Keychain.
 - **The link in the code:** the QR code is written as a link to this website, so that iOS opens it in Loopback and in no other app. If it is opened on a device without the app, the browser loads a page of this site that explains how to install it. The server address, username and one-time code come after the `#` in that link, a part browsers do not send, so this site does not receive them.
+
+## Sharing a run as a picture
+
+You can turn a finished run into a picture and share it from the run's screen.
+
+- **Made on your phone:** the picture is drawn on your device from the run the app already shows. Nothing is uploaded to make it, and the app sends it nowhere itself. It goes only where you send it from the iOS share sheet.
+- **What is on it:** the date and name of the run, its distance, time and average pace, and where the run has them its climb and the effort you rated it. Your average heart rate is on it only if you switch that on. The file carries no location, time of day or other hidden information.
+- **The route:** shown by default as a bare line, without a map, place names or coordinates, and with the first and last stretch left off so it does not start or end at your door. You can switch it off. Someone who knows the area may still recognise the shape.
+- **Photos:** if you choose Save Image, iOS asks whether Loopback may add to your photo library. That permission only lets the picture be added. The app cannot see the photos you have.
 
 ## Where your data goes
 
