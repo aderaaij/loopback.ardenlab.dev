@@ -46,9 +46,10 @@ Instead of typing, you can connect the app by scanning the QR code your server's
 
 You can turn a finished run into a picture and share it from the run's screen.
 
-- **Made on your phone:** the picture is drawn on your device from the run the app already shows. Nothing is uploaded to make it, and the app sends it nowhere itself. It goes only where you send it from the iOS share sheet.
+- **Made on your phone:** the picture is drawn on your device from the run the app already shows. Nothing is uploaded to make it, unless you ask for a map (see below), and the app sends it nowhere itself. It goes only where you send it from the iOS share sheet.
 - **What is on it:** the date and name of the run, its distance, time and average pace, and where the run has them its climb and the effort you rated it. Your average heart rate is on it only if you switch that on. The file carries no location, time of day or other hidden information.
 - **The route:** shown by default as a bare line, without a map, place names or coordinates, and with the first and last stretch left off so it does not start or end at your door. You can switch it off. Someone who knows the area may still recognise the shape.
+- **A map, if you ask for one:** you can switch on a map behind the route. It is off until you do. The picture then shows the area you ran in, with its street and place names, so anyone who sees it can tell where you run. The first and last stretch of the route stay off. To draw the map, your phone asks Apple Maps for that area, as it does for the map on a run's own screen. The run itself is not sent.
 - **Photos:** if you choose Save Image, iOS asks whether Loopback may add to your photo library. That permission only lets the picture be added. The app cannot see the photos you have.
 
 ## Where your data goes
