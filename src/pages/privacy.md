@@ -51,6 +51,7 @@ You can turn a finished run into a picture and share it from the run's screen.
 - **The route:** shown by default as a bare line, without a map, place names or coordinates, and with the first and last stretch left off so it does not start or end at your door. You can switch it off. Someone who knows the area may still recognise the shape.
 - **A map, if you ask for one:** you can switch on a map behind the route. It is off until you do. The picture then shows the area you ran in, with its street and place names, so anyone who sees it can tell where you run. The first and last stretch of the route stay off. To draw the map, your phone asks Apple Maps for that area, as it does for the map on a run's own screen. The run itself is not sent.
 - **Photos:** if you choose Save Image, iOS asks whether Loopback may add to your photo library. That permission only lets the picture be added. The app cannot see the photos you have.
+- **A photo of your own:** you can put one of your photos behind the figures. You pick it in the iOS photo picker, which hands the app that one photo and no access to the others. The app uses it to draw the picture and does not keep it. A photo's file can say where and when it was taken. None of that goes into the picture.
 
 ## Where your data goes
 
