@@ -50,6 +50,7 @@ You can turn a finished run into a picture and share it from the run's screen.
 - **What is on it:** the date and name of the run, its distance, time and average pace, and where the run has them its climb and the effort you rated it. Your average heart rate is on it only if you switch that on. The file carries no location, time of day or other hidden information.
 - **The route:** shown by default as a bare line, without a map, place names or coordinates, and with the first and last stretch left off so it does not start or end at your door. You can switch it off. Someone who knows the area may still recognise the shape.
 - **Photos:** if you choose Save Image, iOS asks whether Loopback may add to your photo library. That permission only lets the picture be added. The app cannot see the photos you have.
+- **A photo of your own:** you can put one of your photos behind the figures. You pick it in the iOS photo picker, which hands the app that one photo and no access to the others. The app uses it to draw the picture and does not keep it. A photo's file can say where and when it was taken. None of that goes into the picture.
 
 ## Where your data goes
 
