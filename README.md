@@ -115,6 +115,10 @@ saving on, where the poster shows instead.
 - `sitemap-index.xml` is written at build time by `@astrojs/sitemap` and lists every
   page except `/connect/`; `public/robots.txt` points crawlers at it. Cloudflare puts
   its own rules above that file when it serves it.
+- The landing page's head carries schema.org data (`structuredData` in
+  `src/pages/index.astro`) that tells search engines what Loopback is. It repeats the iOS
+  version, the price, the licence and the links the page gives in words, so change both
+  together. It has no rating or review, and should not get one that is not real.
 
 - The privacy policy has to stay consistent with the app's `PrivacyInfo.xcprivacy` and
   its App Privacy answers in App Store Connect. Update the effective date when the
