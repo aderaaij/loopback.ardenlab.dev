@@ -5,14 +5,14 @@ description: What the Loopback iOS app reads from Apple Health, where it sends i
 path: /privacy/
 label: Loopback – Running Coach for iOS
 heading: Privacy Policy
-effective: 14 December 2026
+effective: 16 December 2026
 ---
 
-<div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking.</p></div>
+<div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking. If you wear an Apple Watch, your next planned runs are also shown there, handed over by your own iPhone.</p></div>
 
 ## Who this policy covers
 
-This policy covers the Loopback iOS app ("the app"), published by Arden de Raaij ("the developer"). It does not cover the Loopback Server you connect the app to. Whoever operates that server decides how the data on it is stored, secured and shared. If that is not you, ask them.
+This policy covers the Loopback iOS app and the Apple Watch app that comes with it ("the app"), published by Arden de Raaij ("the developer"). It does not cover the Loopback Server you connect the app to. Whoever operates that server decides how the data on it is stored, secured and shared. If that is not you, ask them.
 
 ## What the app reads from Apple Health
 
@@ -55,9 +55,15 @@ You can turn a finished run into a picture and share it from the run's screen.
 
 ## Where your data goes
 
-The app sends the data above to the Loopback Server at the address you configured, and to no other destination. The developer does not operate that server and has no access to it or to your data. There is no developer-run cloud service, account system or backup behind the app.
+The app sends the data above to the Loopback Server at the address you configured. The one other place anything goes is your own Apple Watch, as described below. The developer does not operate that server and has no access to it or to your data. There is no developer-run cloud service, account system or backup behind the app.
 
 The app does not store your Apple Health data in iCloud.
+
+### Your Apple Watch
+
+If an Apple Watch is paired with your iPhone, Loopback has an app on it that shows your next planned runs, and a complication that shows the next one on your watch face if you add it there. The watch app does not sign in to your server and reads nothing from Apple Health. Your iPhone hands it a short list instead: for each of your next few planned runs, its name, its day and time, how long it is, and the name of the shoes you planned for it.
+
+The list goes straight from your iPhone to your own watch, over the connection Apple provides between the two, and is kept by the watch app, which is where the complication reads it. The watch app sends nothing back, and nothing to anyone else.
 
 ### AI coaching
 
@@ -81,6 +87,7 @@ If you contact the developer for support, by email or through a GitHub issue, th
 ## How long data is kept, and how to delete it
 
 - **On your phone:** signing out in the app removes your access token. Deleting the app removes everything it stored on the device.
+- **On your Apple Watch:** when you sign out on your iPhone, the app tells the watch app to remove its list of planned runs, which happens the next time the two are in touch. Deleting the watch app removes the list too.
 - **In Apple Health:** the app does not change or delete your Health data. You can withdraw the app's access at any time in the Health app under Sharing, or in iOS Settings.
 - **On your server:** data already synced stays on your Loopback Server until it is deleted there. Turning a domain off in the app stops further syncing of that domain. Deleting what is already stored is done on the server, by you or its operator.
 
