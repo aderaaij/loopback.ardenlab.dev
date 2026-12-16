@@ -61,9 +61,9 @@ The app does not store your Apple Health data in iCloud.
 
 ### Your Apple Watch
 
-If an Apple Watch is paired with your iPhone, Loopback has an app on it that shows your next planned runs. The watch app does not sign in to your server and reads nothing from Apple Health. Your iPhone hands it a short list instead: for each of your next few planned runs, its name, its day and time, how long it is, and the name of the shoes you planned for it.
+If an Apple Watch is paired with your iPhone, Loopback has an app on it that shows your next planned runs, and a complication that shows the next one on your watch face if you add it there. The watch app does not sign in to your server and reads nothing from Apple Health. Your iPhone hands it a short list instead: for each of your next few planned runs, its name, its day and time, how long it is, and the name of the shoes you planned for it.
 
-The list goes straight from your iPhone to your own watch, over the connection Apple provides between the two, and is kept by the watch app. The watch app sends nothing back, and nothing to anyone else.
+The list goes straight from your iPhone to your own watch, over the connection Apple provides between the two, and is kept by the watch app, which is where the complication reads it. The watch app sends nothing back, and nothing to anyone else.
 
 ### AI coaching
 
