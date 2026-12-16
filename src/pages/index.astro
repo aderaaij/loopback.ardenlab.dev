@@ -45,15 +45,65 @@ const stops = [
   { x: 554, y: 130 },
   { x: 218, y: 130 },
 ].map((stop, i) => ({ ...stop, label: String(i + 1).padStart(2, "0") }));
+
+const title = "Loopback – Self-hosted AI running coach for Apple Watch";
+const description =
+  "An open-source, self-hosted AI running coach for iPhone. Claude or ChatGPT writes your plan, your Apple Watch gets the workouts, and your data stays on your own server.";
+
+// What a search engine reads to learn what Loopback is, as schema.org data. It repeats
+// facts the page states in words (the iOS version, the price, the licence, the links),
+// so change it when they change. It has no rating or review, because there are none.
+const home = new URL("/", Astro.site).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${home}#website`,
+      url: home,
+      name: "Loopback",
+      alternateName: "Loopback – Running Coach",
+      description,
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${home}#app`,
+      name: "Loopback",
+      alternateName: "Loopback – Running Coach",
+      description,
+      url: home,
+      image: new URL("/og.png", Astro.site).href,
+      applicationCategory: "HealthApplication",
+      operatingSystem: "iOS 26",
+      softwareRequirements: new URL("/docs/install/", Astro.site).href,
+      installUrl: "https://testflight.apple.com/join/fV73tucs",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: "https://opensource.org/license/mit",
+      author: { "@type": "Person", name: "Arden de Raaij", url: "https://ardenlab.dev/" },
+      sameAs: [
+        "https://github.com/aderaaij/loopback-training-app",
+        "https://github.com/aderaaij/loopback-training-server",
+      ],
+      featureList: [
+        "Training plans written by Claude, ChatGPT or another AI assistant",
+        "Structured workouts scheduled on Apple Watch",
+        "Runs, sleep and recovery data from Apple Health, stored on a server you host yourself",
+        "An MCP endpoint and a web dashboard on the open-source Loopback Server",
+      ],
+    },
+  ],
+};
 ---
 
 <Base
-  title="Loopback – Training plans from Claude or ChatGPT on your Apple Watch"
-  description="A self-hosted, open-source running coach for iPhone. Claude or ChatGPT writes your plan, your Apple Watch gets the workouts, and your data stays on your own server."
+  title={title}
+  description={description}
   path="/"
-  shareTitle="Loopback – Self-hosted running coach for Apple Watch"
   shareDescription="Claude or ChatGPT writes your training plan, your Apple Watch gets the workouts, and your data stays on a server you host yourself."
 >
+  <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(structuredData)} />
 
   <main>
     <section class="hero">
@@ -64,7 +114,7 @@ const stops = [
       </div>
       <div class="wrap hero-grid">
         <div class="hero-copy" data-enter>
-          <p class="label">Self-hosted running coach · open source</p>
+          <p class="label">Self-hosted AI running coach · open source</p>
           <h1>Let Claude or ChatGPT <em>coach your running.</em></h1>
           <p class="lede">The assistant you already use writes your training plan, Loopback puts each structured workout on your Apple Watch, and every finished run goes back so the next plan can use it. Your runs, sleep and recovery data from Apple Health stay on a server you host yourself. Loopback is free and has no subscription of its own.</p>
 
