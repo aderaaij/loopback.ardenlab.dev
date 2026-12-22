@@ -5,7 +5,7 @@ description: What the Loopback iOS app reads from Apple Health, where it sends i
 path: /privacy/
 label: Loopback – Running Coach for iOS
 heading: Privacy Policy
-effective: 17 December 2026
+effective: 22 December 2026
 ---
 
 <div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking. If you wear an Apple Watch, your next planned runs are also shown there, handed over by your own iPhone.</p></div>
@@ -61,7 +61,7 @@ The app does not store your Apple Health data in iCloud.
 
 ### Your Apple Watch
 
-If an Apple Watch is paired with your iPhone, Loopback has an app on it that shows your next planned runs, and a complication that shows the next one on your watch face if you add it there. The watch app does not sign in to your server and reads nothing from Apple Health. Your iPhone hands it a short list instead: for each of your next few planned runs, its name, its day and time, how long it is, the name of the shoes you planned for it, and the workout itself: its steps, with their lengths and their pace or heart rate targets. That is the same workout the app puts in the Workout app on your watch. With it the watch app can list a run's steps and open the run in the Workout app for you to start. The Workout app records the run; the Loopback watch app records nothing.
+If an Apple Watch is paired with your iPhone, Loopback has an app on it that shows your next planned runs and strength sessions, and a complication that shows the next one on your watch face if you add it there. The watch app does not sign in to your server and reads nothing from Apple Health. Your iPhone hands it a short list instead: for each of your next few planned runs, its name, its day and time, how long it is, the name of the shoes you planned for it, and the workout itself: its steps, with their lengths and their pace or heart rate targets. That is the same workout the app puts in the Workout app on your watch. For each of your next planned strength sessions the list has its name and its day, and nothing else. With it the watch app can list a run's steps and open the run in the Workout app for you to start. The Workout app records the run; the Loopback watch app records nothing.
 
 The list goes straight from your iPhone to your own watch, over the connection Apple provides between the two, and is kept by the watch app, which is where the complication reads it. The watch app sends nothing back, and nothing to anyone else.
 
