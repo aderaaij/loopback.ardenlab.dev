@@ -38,6 +38,7 @@ Each step ends with a **Check it worked** box. If a check fails, [Troubleshootin
 <li><a href="/docs/install/"><strong>Start with step 1</strong>Install the server on your machine.</a></li>
 <li><a href="/docs/demo/"><strong>Look first</strong>Start a throwaway copy filled with sixteen weeks of made-up training.</a></li>
 <li><a href="/docs/reference/architecture/"><strong>Read how it works</strong>The containers, the ports, what is stored and what leaves.</a></li>
+<li><a href="/docs/build/"><strong>Build your own app</strong>Use our Swift package or the API with your server.</a></li>
 </ul>
 
 ## Where to ask

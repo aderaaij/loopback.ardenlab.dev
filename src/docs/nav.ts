@@ -44,6 +44,13 @@ export const groups: DocGroup[] = [
     ],
   },
   {
+    title: "Build on it",
+    pages: [
+      { href: "/docs/build/", title: "Build your own app" },
+      { href: "/docs/reference/api/", title: "API" },
+    ],
+  },
+  {
     title: "Under the hood",
     pages: [
       { href: "/docs/reference/architecture/", title: "How it fits together" },
@@ -52,7 +59,6 @@ export const groups: DocGroup[] = [
       { href: "/docs/reference/assistants/", title: "Assistants by hand" },
       { href: "/docs/reference/tokens/", title: "Accounts and tokens" },
       { href: "/docs/reference/security/", title: "Security" },
-      { href: "/docs/reference/api/", title: "API" },
     ],
   },
 ];
