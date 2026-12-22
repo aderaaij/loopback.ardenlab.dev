@@ -16,6 +16,8 @@ The server generates its own, so it always matches the version you run:
 
 The repository's README also [lists the endpoints by area](https://github.com/aderaaij/loopback-training-server#api) with a line on each.
 
+Writing an iPhone app? The [Loopback Health SDK](/docs/build/) wraps this API in Swift and does the Apple Health syncing.
+
 This page covers what the reference does not: how to sign in, and the conventions that hold across endpoints.
 
 ## Signing in
