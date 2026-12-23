@@ -5,7 +5,7 @@ description: What the Loopback iOS app reads from Apple Health, where it sends i
 path: /privacy/
 label: Loopback – Running Coach for iOS
 heading: Privacy Policy
-effective: 22 December 2026
+effective: 23 December 2026
 ---
 
 <div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking. If you wear an Apple Watch, your next planned runs are also shown there, handed over by your own iPhone.</p></div>
@@ -30,6 +30,8 @@ The App Store version of the app does not write anything to Apple Health. It doe
 
 - **Your server address and sign-in:** the address of your Loopback Server and the username and password you enter. The password is sent to your server to sign in and is not stored on the phone. The access token your server returns is stored in the iOS Keychain on your device. Connecting with a QR code is described below.
 - **Training plan and feedback:** the plans and workouts the app downloads from your server, and what you enter in the app, such as why you missed a workout or whether you moved or skipped one, why a run turned out shorter, longer or otherwise different from the session planned for it, and any illness or injury you log, with its dates, how bad it was, your notes and how you felt each day.
+- **Time away:** if you tell the app ahead of time that you will be away, the first and last day, whether you can run there, and the line of text you add if you want to. It is kept on your server as a note for your coach. You type the days yourself: the app does not take them from your calendar.
+- **Routes you run more than once:** to show the earlier times you ran the same route, the app compares the routes of your runs on your phone. It keeps a shortened copy of each route it compared, one point every 50 metres, so it doesn't have to read them again. That copy stays on your phone, is not part of its backup, and is removed when you sign out.
 - **Fuelling:** if you share Nutrition, the drinks, gels and other products you save in the app, what you record having drunk and eaten on a workout, and what you plan to take on one.
 - **Settings:** your preferences and sync bookkeeping, stored on your device.
 - **A diagnostic network log:** a record of the app's recent requests to your server, kept on your device so you can troubleshoot a connection. It is not sent anywhere.
