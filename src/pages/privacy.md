@@ -19,7 +19,7 @@ This policy covers the Loopback iOS app and the Apple Watch app that comes with 
 The app asks for read access to Apple Health, grouped into five domains. Training is required for the app to work. You choose the other four during setup and can switch them on or off later under Settings in the app. The app only requests the Health types for the domains you have turned on.
 
 - **Training (required):** workouts of all types with their duration, distance and energy; workout routes, which contain GPS location recorded during the workout; heart rate; running speed, power, stride length, vertical oscillation and ground contact time; walking and running distance; and workout effort ratings.
-- **Recovery:** sleep duration and sleep stages, resting heart rate, heart rate variability, respiratory rate, blood oxygen and sleeping wrist temperature.
+- **Recovery:** sleep duration and sleep stages, resting heart rate, heart rate variability, respiratory rate, blood oxygen and sleeping wrist temperature. During an injury you logged, also walking asymmetry and walking speed, but only if you ask the app to show how you walk. Those two stay on your phone, as described below.
 - **Body:** weight, body fat percentage, lean body mass and VO₂ max.
 - **Daily activity:** step count, active energy and resting (basal) energy.
 - **Nutrition:** food and drink logged in other apps: energy, protein, carbohydrates, fat, saturated fat, fibre, sugar, sodium, cholesterol, potassium, calcium, iron, magnesium, vitamin C, caffeine and water.
@@ -32,6 +32,7 @@ The App Store version of the app does not write anything to Apple Health. It doe
 - **Training plan and feedback:** the plans and workouts the app downloads from your server, and what you enter in the app, such as why you missed a workout or whether you moved or skipped one, why a run turned out shorter, longer or otherwise different from the session planned for it, and any illness or injury you log, with its dates, how bad it was, your notes and how you felt each day.
 - **Time away:** if you tell the app ahead of time that you will be away, the first and last day, whether you can run there, and the line of text you add if you want to. It is kept on your server as a note for your coach. You type the days yourself: the app does not take them from your calendar.
 - **Routes you run more than once:** to show the earlier times you ran the same route, the app compares the routes of your runs on your phone. It keeps a shortened copy of each route it compared, one point every 50 metres, so it doesn't have to read them again. That copy stays on your phone, is not part of its backup, and is removed when you sign out.
+- **How you walk during an injury:** if you share Recovery and choose to see this for an injury you logged, the app reads your walking asymmetry and walking speed from Apple Health and compares the last days with the weeks before the injury. Apple Health asks for your permission at that moment. The readings are only shown to you: the app does not store them and does not send them to your server or anywhere else. It remembers on your phone for which injuries you chose to see them, until you sign out.
 - **Fuelling:** if you share Nutrition, the drinks, gels and other products you save in the app, what you record having drunk and eaten on a workout, and what you plan to take on one.
 - **Settings:** your preferences and sync bookkeeping, stored on your device.
 - **A diagnostic network log:** a record of the app's recent requests to your server, kept on your device so you can troubleshoot a connection. It is not sent anywhere.
@@ -57,7 +58,7 @@ You can turn a finished run into a picture and share it from the run's screen.
 
 ## Where your data goes
 
-The app sends the data above to the Loopback Server at the address you configured. The one other place anything goes is your own Apple Watch, as described below. The developer does not operate that server and has no access to it or to your data. There is no developer-run cloud service, account system or backup behind the app.
+The app sends the data above to the Loopback Server at the address you configured, except for what is described as staying on your phone. The one other place anything goes is your own Apple Watch, as described below. The developer does not operate that server and has no access to it or to your data. There is no developer-run cloud service, account system or backup behind the app.
 
 The app does not store your Apple Health data in iCloud.
 
