@@ -26,7 +26,7 @@ You need Xcode 26 or newer, an app for iOS 18 or newer, and a Loopback Server fr
 
 <div class="note">
 
-**This is a first version.** It has been tested against a real server and in the iPhone simulator with made-up health data. It has not been tried yet on a real iPhone, with syncing in the background, or with an Apple Watch. The API can still change between 0.x versions.
+**This is a first version.** It has been tested against a real server, and signing in and syncing have been tried on a real iPhone. Syncing in the background and workouts on an Apple Watch have not been tried yet. The API can still change between 0.x versions.
 
 </div>
 
