@@ -21,11 +21,14 @@ Whoever runs the machine and the admin account can read everything. The database
 
 ## What leaves the server
 
-The server makes no outgoing connections. It talks to its own database, and the coach inside it talks to the server's own API. There is no telemetry, no update check and no licence check.
+The server talks to its own database, and the coach inside it talks to the server's own API. There is no telemetry, no update check and no licence check.
 
-Data leaves in three ways, each of your choosing:
+It makes one connection to the outside. When an assistant signs in, the server fetches the small public document in which that assistant describes itself, from the https address the assistant gives. The request carries none of your data, though whoever runs that address sees your server's. Only public addresses are fetched, never one on your own network. Anyone who can reach the sign-in can name an address this way. If you block the server's way out, assistants can no longer sign in; the phone app, the dashboard and an assistant that was given a token go on working.
+
+Your data leaves in four ways, each of your choosing:
 
 - **To your AI assistant.** Whatever the coach reads to answer you goes to the company that runs the assistant, under your account with them. That is the point of connecting one, and it is the largest flow of data out of the server.
+- **As a file you download.** **Settings → Your data** in the dashboard gives you everything stored for you as a zip. It is not encrypted, and the GPS routes in it show where you live. It holds no password, no token and nothing of another athlete.
 - **To the map tile provider, from your browser.** A route is drawn on map tiles that your browser fetches, by default from CARTO. The provider sees your browser's address and which tiles it asked for, which shows roughly where the route is. `MAP_TILE_URL` selects another provider, or tiles you host.
 - **To whatever stands in front of the server.** With built-in HTTPS or Tailscale, traffic is decrypted only on your machine. A service that ends the HTTPS connection for you, such as a Cloudflare Tunnel, can read what passes through it.
 
