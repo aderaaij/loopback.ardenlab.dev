@@ -17,7 +17,7 @@ Whoever runs the machine and the admin account can read everything. The database
 
 **Your account from a lost credential.** Passwords are stored as argon2 hashes. Tokens are random, shown once and stored only as a SHA-256 hash. Each device and each assistant has its own token, revocable one at a time. A QR code for the phone works once and for five minutes; an invitation once and for seven days.
 
-**Your account from the assistant you connect.** An assistant gets a coach token, which is refused everywhere except the requests the coach's tools make. It cannot create or revoke tokens, change what you share, approve another assistant or upload data as if it were your phone. Within that it can do what a coach does, which includes rewriting a plan and deleting a workout. What it can read follows what you share in the app. [Accounts and tokens](/docs/reference/tokens/) has the detail.
+**Your account from the assistant you connect.** An assistant gets a coach token, which is refused everywhere except the requests the coach's tools make. It cannot create or revoke tokens, change what you share, approve another assistant, download your data as a file or upload data as if it were your phone. Within that it can do what a coach does, which includes rewriting a plan and deleting a workout. What it can read follows what you share in the app. [Accounts and tokens](/docs/reference/tokens/) has the detail.
 
 ## What leaves the server
 
@@ -36,11 +36,11 @@ Your data leaves in four ways, each of your choosing:
 
 - **Plain HTTP is allowed.** The server listens on HTTP and leaves encryption to what you put in front of it. On a network you do not fully trust, use one of the [HTTPS setups](/docs/reach/).
 - **There is no second factor.** An account is a username and a password. On a server that is reachable from the internet, every account needs a strong one.
-- **The dashboard keeps its token in the browser's local storage.** A script injected into the dashboard's page could read it. The dashboard loads no third-party scripts.
+- **The dashboard keeps its token in the browser's local storage.** A script injected into the dashboard's page could read it. The dashboard loads no third-party scripts, and tells the browser to run only scripts that come from the server itself.
 - **Nothing is encrypted at rest by the server.** The database and the nightly backups are as safe as the disk they are on. Keep backups somewhere only you can read.
 - **Behind a proxy the sign-in limit needs one setting.** Unless `FORWARDED_ALLOW_IPS` names the proxy, every client shares one limit and the audit log shows the proxy's address. Both add-ons set it for you.
 - **The container runs as root by default**, on the ordinary Docker network, so it can reach what its host can reach. The repository's [`deploy/demo/docker-compose.public.yml`](https://github.com/aderaaij/loopback-training-server/blob/main/deploy/demo/docker-compose.public.yml) shows a stricter setup that a server with one fixed way in can copy.
-- **A read-only account** is refused every change, and can still read everything it holds.
+- **A read-only account** is refused every change and the download of its data as a file. It can still read everything it holds.
 
 ## How this was checked
 

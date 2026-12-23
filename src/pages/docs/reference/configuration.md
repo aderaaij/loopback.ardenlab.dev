@@ -26,7 +26,7 @@ Compose restarts only what the change touches. A setting that is commented out o
 
 | Setting | Default | What it does |
 |---|---|---|
-| `POSTGRES_PASSWORD`, `POSTGRES_USER`, `POSTGRES_DB` | `training-api` | The database's credentials and name. They are used when the database is first created; changing the password afterwards also takes an `ALTER USER` in PostgreSQL |
+| `POSTGRES_PASSWORD`, `POSTGRES_USER`, `POSTGRES_DB` | `training-api` | The database's credentials and name. They are used when the database is first created; changing the password afterwards also takes an `ALTER USER` in PostgreSQL. Use letters, digits and hyphens in the password: it becomes part of an address, and an `@` in it, for instance, keeps the server from starting |
 
 The database's port is not published outside the Compose network: only the server's own container can reach it.
 

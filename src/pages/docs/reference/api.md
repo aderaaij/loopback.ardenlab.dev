@@ -50,10 +50,11 @@ Signing in is limited to five attempts a minute per client address. A token is a
 ## Conventions
 
 - **A 401 means the token is dead**: revoked, expired, or its account deactivated. Sign in again.
-- **A 403 means this token may not do that.** A coach token gets one outside what the coach's tools use, a read-only account on every change, and a member on `/api/admin/…`.
+- **A 403 means this token may not do that.** A coach token gets one outside what the coach's tools use, a read-only account on every change and on `/api/me/export`, and a member on `/api/admin/…`.
 - **Field names differ by area.** Auth, admin, feedback, calendar, shoes, fuelling and setbacks use camelCase. Workouts, the queue, plans and health metrics use snake_case. The reference at `/docs` shows the exact names.
 - **Uploads are upserts.** The app sends a workout with the identifier Apple Health gave it, and sending it again updates the same row. Daily health and nutrition rows are keyed by date, and a field left out keeps its stored value.
-- **Dates are ISO 8601.** Calendar days are `YYYY-MM-DD`.
+- **Dates are ISO 8601.** Calendar days are `YYYY-MM-DD`. Send times with an offset. Without one, the time of a planned session is read in the athlete's time zone and any other as UTC. Times come back in UTC, unless the field is a local time and carries its offset.
+- **A 422 means the request holds something the server cannot take**: a field that is missing or of the wrong kind, or a value that cannot be stored.
 
 ## Health and version
 

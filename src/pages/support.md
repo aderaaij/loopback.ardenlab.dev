@@ -62,6 +62,7 @@ The app does not create accounts. Whoever runs your Loopback Server creates one 
 
 - Open the Health app → Sharing → Apps → Loopback and check the categories you expect are turned on. iOS doesn't tell the app when read access is denied, so the app can't always warn you.
 - In the app's Settings, check that the data domain (Recovery, Body, Daily activity, Nutrition) is switched on.
+- In the dashboard, **Settings → Data received** shows the latest day the server has of each kind of data.
 - Background sync depends on iOS. Opening the app triggers a sync straight away.
 
 ### Planned workouts don't appear on my Apple Watch

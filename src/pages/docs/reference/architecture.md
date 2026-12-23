@@ -14,7 +14,7 @@ path: /docs/reference/architecture/
 | **Loopback for iPhone** | Your phone | The server's API, Apple Health, your Apple Watch | HTTPS with a token of its own; HealthKit; WorkoutKit |
 | **Your assistant** | Its maker's servers, or your computer | The server's coach endpoint, `/mcp` | [MCP](https://modelcontextprotocol.io) over HTTP, with a coach token |
 
-Nothing talks to the watch directly except the phone, and nothing talks to Apple Health except the app. The server never connects out to anything.
+Nothing talks to the watch directly except the phone, and nothing talks to Apple Health except the app. The server makes one connection of its own to the outside, [when an assistant signs in](#what-leaves-the-server).
 
 ## What runs in Docker
 

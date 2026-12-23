@@ -71,6 +71,7 @@ docker compose exec app python -m app.cli set-password admin
 
 **Workouts or health data do not arrive.**
 
+- In the dashboard, open **Settings** and look at **Data received**. It lists the first and latest day the server has of each kind of data, so you can see which kind stopped.
 - In the Health app, open **Sharing → Apps → Loopback** and check that the categories you expect are switched on. iOS does not tell an app when read access is denied.
 - In Loopback's Settings, check that the kind of data is switched on.
 - Open the app. That starts a sync straight away; background sync runs when iOS allows it.

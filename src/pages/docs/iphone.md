@@ -69,6 +69,7 @@ Keep the app open for a minute. It uploads your workouts and the health data you
 - **Workouts** lists your recent runs. Open one to see its route, splits and heart rate.
 - **Health** shows charts for the kinds of data you shared.
 - **Settings → Devices & tokens** lists the phone next to the browser you are using.
+- **Settings → Data received** shows the first and latest day of each kind of data.
 
 If Workouts stays empty, open the Health app on the phone, go to **Sharing → Apps → Loopback** and check that workouts are switched on. iOS does not tell an app when read access is denied, so Loopback cannot always warn you.
 
