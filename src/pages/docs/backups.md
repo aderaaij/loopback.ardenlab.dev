@@ -79,6 +79,24 @@ While loading, `psql` may print one line, `ERROR: unrecognized configuration par
 
 If you changed `POSTGRES_USER` or `POSTGRES_DB` in `.env`, use those names in place of `training-api`.
 
+## Download your own data
+
+A backup is the whole server, and only its host has it. Each athlete can take their own history away: **Settings → Your data → Download my data** in the dashboard, or with a full token of their own:
+
+```bash
+curl -OJ -H "Authorization: Bearer <token>" https://<your-server>/api/me/export
+```
+
+The zip holds every workout with its samples (JSON), a GPX file for each one that has a route, spreadsheets (CSV) of workouts, daily health and nutrition, and lists of everything else. A `README.txt` inside explains the files, the units and the time zones. It is for reading and for other programs. It is not a backup: nothing loads it back into a server.
+
+<div class="warn">
+
+**The file shows where you live.** It holds your GPS routes next to your health history, and it is not encrypted. Keep it somewhere private.
+
+</div>
+
+Years of runs with GPS make a big file. A download that breaks off does not open, so start it again. You can start five in ten minutes.
+
 ## Do it yourself instead
 
 If you would rather run backups from the host, set `BACKUP_ENABLED=false` and schedule something like this:

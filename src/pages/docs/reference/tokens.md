@@ -41,7 +41,7 @@ Tokens are random, shown once, and stored on the server only as a hash. Password
 An assistant holding one:
 
 - **can** read your workouts, plans and notes and the health data you share, and create or change plans, watch workouts, notes, shoes, fuelling and illness or injury entries. That includes deleting a recorded workout.
-- **cannot** change your password, create or revoke tokens, change what you share, approve another assistant, or upload data as if it were your phone.
+- **cannot** change your password, create or revoke tokens, change what you share, approve another assistant, download your data as a file, or upload data as if it were your phone.
 - **cannot read what you chose not to share**, also not by calling the API directly.
 
 A coach token does not expire. Tokens made before version 0.1.33 are full tokens, including those an assistant was given then. To swap one for a coach token, revoke it and connect that assistant again.
@@ -68,7 +68,7 @@ An admin resetting someone's password does not sign their devices out. Revoke th
 
 ## Read-only accounts
 
-An admin can mark a member's account read-only. It can then be signed in to and looked at, and every change is refused. This exists for a demonstration account whose password is public.
+An admin can mark a member's account read-only. It can then be signed in to and looked at, and every change is refused, and so is the download of its data. This exists for a demonstration account whose password is public.
 
 ## The command line
 

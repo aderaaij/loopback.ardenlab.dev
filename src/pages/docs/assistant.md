@@ -67,7 +67,7 @@ It answers from the workouts your phone uploaded. In the dashboard, **Settings â
 The assistant holds a **coach token**. The server accepts it for what the coach's tools do, and refuses everything else.
 
 - It **can** read your workouts, plans and notes and the health data you share, and create or change plans, watch workouts, notes, shoes, fuelling and illness or injury entries. That includes deleting a recorded workout.
-- It **cannot** change your password, create or revoke tokens, change what you share, approve another assistant, or upload data as if it were your phone.
+- It **cannot** change your password, create or revoke tokens, change what you share, approve another assistant, download your data as a file, or upload data as if it were your phone.
 - It **cannot read what you chose not to share** in the app. The server enforces that on every request.
 
 What the coach reads to answer you goes to the company that runs the assistant, under your account with them. That is the point of connecting one, and it is the largest flow of data out of your server.
