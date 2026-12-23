@@ -68,9 +68,12 @@ Everything is in the one PostgreSQL database, and every row belongs to an accoun
 
 ## What leaves the server
 
-By itself, nothing. There is no telemetry, no update check and no licence check. Data leaves in three ways, each of your choosing:
+By itself, none of your data. There is no telemetry, no update check and no licence check. The server makes one connection to the outside: when an assistant signs in, it fetches the public document in which that assistant describes itself.
+
+Your data leaves in four ways, each of your choosing:
 
 - **To your assistant**, when the coach reads something to answer you.
+- **As a file you download**, when you export your data from the dashboard's Settings.
 - **To the map tile provider, from your browser**, when the dashboard draws a route. The provider sees which map tiles your browser asked for.
 - **To whatever stands in front of the server**, if that is a service that ends the HTTPS connection for you, such as a Cloudflare Tunnel.
 
