@@ -87,7 +87,7 @@ A backup is the whole server, and only its host has it. Each athlete can take th
 curl -OJ -H "Authorization: Bearer <token>" https://<your-server>/api/me/export
 ```
 
-The zip holds every workout with its samples (JSON), a GPX file for each one that has a route, spreadsheets (CSV) of workouts, daily health and nutrition, and lists of everything else. A `README.txt` inside explains the files, the units and the time zones. It is for reading and for other programs. It is not a backup: nothing loads it back into a server.
+The zip holds every workout with its samples (JSON), a GPX file for each one that has a route, spreadsheets (CSV) of workouts, daily health and nutrition, and lists of everything else. A `README.txt` inside explains the files, the units and the time zones. It is for reading and for other programs. It is not a backup: a server cannot load it back. Only the GPX files can go in again, as [imported workouts](/docs/import/).
 
 <div class="warn">
 

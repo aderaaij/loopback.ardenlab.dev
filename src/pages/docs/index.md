@@ -23,6 +23,8 @@ There is no hosted version and no Loopback account. Everything you sign in to is
 - **An AI assistant that can use a connector you add yourself.** Loopback has no AI of its own: the coach is the assistant you already use. Claude and ChatGPT both sign in to the server; other tools that speak MCP connect with a token.
 - **A way for the phone to reach the server when you are out.** That is either Tailscale, which needs no domain and no open ports, or a domain name pointing at a server with a public address. [Step 2](/docs/reach/) helps you choose. To try things out at home you can skip this.
 
+No iPhone? The server and the coach also work with runs you [import from FIT or GPX files](/docs/import/). You then go without daily health data and without planned workouts on a watch.
+
 ## The steps
 
 1. [Install the server](/docs/install/). Start it with Docker and create the admin account.

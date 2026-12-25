@@ -75,4 +75,6 @@ If Workouts stays empty, open the Health app on the phone, go to **Sharing → A
 
 </div>
 
+Runs from before you had an Apple Watch, or from another watch, can come in [from files](/docs/import/).
+
 More about the app, including what to do when workouts do not show up on the watch, is on the [support page](/support/).

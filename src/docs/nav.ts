@@ -35,6 +35,10 @@ export const groups: DocGroup[] = [
     ],
   },
   {
+    title: "Use it",
+    pages: [{ href: "/docs/import/", title: "Import workouts" }],
+  },
+  {
     title: "Keep it running",
     pages: [
       { href: "/docs/household/", title: "Add other people" },
