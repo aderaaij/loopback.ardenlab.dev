@@ -5,7 +5,7 @@ description: What the Loopback iOS app reads from Apple Health, where it sends i
 path: /privacy/
 label: Loopback – Running Coach for iOS
 heading: Privacy Policy
-effective: 23 December 2026
+effective: 25 December 2026
 ---
 
 <div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking. If you wear an Apple Watch, your next planned runs are also shown there, handed over by your own iPhone.</p></div>
@@ -18,7 +18,7 @@ This policy covers the Loopback iOS app and the Apple Watch app that comes with 
 
 The app asks for read access to Apple Health, grouped into five domains. Training is required for the app to work. You choose the other four during setup and can switch them on or off later under Settings in the app. The app only requests the Health types for the domains you have turned on.
 
-- **Training (required):** workouts of all types with their duration, distance and energy; workout routes, which contain GPS location recorded during the workout; heart rate; running speed, power, stride length, vertical oscillation and ground contact time; walking and running distance; and workout effort ratings.
+- **Training (required):** workouts of all types with their duration, distance and energy; workout routes, which contain GPS location recorded during the workout; heart rate; running speed, power, stride length, vertical oscillation and ground contact time; walking and running distance; workout effort ratings; and, where Apple Health noted them for a workout, the temperature and humidity and whether it was indoors. During setup the app also reads your date of birth from Apple Health, once, and passes your year of birth and your age to your server as a note for your coach. The day and the month are not sent.
 - **Recovery:** sleep duration and sleep stages, resting heart rate, heart rate variability, respiratory rate, blood oxygen and sleeping wrist temperature. During an injury you logged, also walking asymmetry and walking speed, but only if you ask the app to show how you walk. Those two stay on your phone, as described below.
 - **Body:** weight, body fat percentage, lean body mass and VO₂ max.
 - **Daily activity:** step count, active energy and resting (basal) energy.
@@ -30,12 +30,16 @@ The App Store version of the app does not write anything to Apple Health. It doe
 
 - **Your server address and sign-in:** the address of your Loopback Server and the username and password you enter. The password is sent to your server to sign in and is not stored on the phone. The access token your server returns is stored in the iOS Keychain on your device. Connecting with a QR code is described below.
 - **Training plan and feedback:** the plans and workouts the app downloads from your server, and what you enter in the app, such as why you missed a workout or whether you moved or skipped one, why a run turned out shorter, longer or otherwise different from the session planned for it, and any illness or injury you log, with its dates, how bad it was, your notes and how you felt each day.
+- **What you tell the app:** your answers during setup (your goal and its date, whether you can run for 30 minutes, earlier injuries and the days you can train), the shoes you add with the distance on them, and the app you say you log strength training in. They go to your server, for your coach.
 - **Time away:** if you tell the app ahead of time that you will be away, the first and last day, whether you can run there, and the line of text you add if you want to. It is kept on your server as a note for your coach. You type the days yourself: the app does not take them from your calendar.
+- **Your calendar, if you switch it on:** with "Show in iOS Calendar" under Settings → Training, the app adds your planned runs and strength sessions to a calendar of its own, named Loopback, in the Calendar app: each with its name, its day and time, and for a strength session the name of its plan. It keeps them up to date and removes them when you switch the option off. iOS grants this as access to your calendars as a whole; the app reads only its own Loopback calendar and leaves your other events alone. The calendar is made in your default calendar account, so if that account syncs, with iCloud for instance, these entries go where it takes them, under that provider's terms.
 - **Routes you run more than once:** to show the earlier times you ran the same route, the app compares the routes of your runs on your phone. It keeps a shortened copy of each route it compared, one point every 50 metres, so it doesn't have to read them again. That copy stays on your phone, is not part of its backup, and is removed when you sign out.
 - **How you walk during an injury:** if you share Recovery and choose to see this for an injury you logged, the app reads your walking asymmetry and walking speed from Apple Health and compares the last days with the weeks before the injury. Apple Health asks for your permission at that moment. The readings are only shown to you: the app does not store them and does not send them to your server or anywhere else. It remembers on your phone for which injuries you chose to see them, until you sign out.
 - **Fuelling:** if you share Nutrition, the drinks, gels and other products you save in the app, what you record having drunk and eaten on a workout, and what you plan to take on one.
+- **Readings you delete in Apple Health:** if you delete a sleep record or a reading of weight, body fat, lean body mass or VO₂ max in Apple Health, the app has your server remove it too, at the next sync. To know what to remove, it keeps a list on your phone of the readings it sent and when they were taken. That list is locked with your phone, is not part of its backup, goes nowhere and is deleted when you sign out. A workout you delete in Apple Health stays on your server.
+- **Reminders, Siri and Shortcuts:** reminders about your runs are made on your phone, without an outside service. The app's actions in Siri, Spotlight and the Shortcuts app run on your phone and use what the app already shows.
+- **Files and messages you send yourself:** the GPX file of a run, and the message the app writes for you to give your coach, go only where you send them, from the iOS share sheet or by pasting.
 - **Settings:** your preferences and sync bookkeeping, stored on your device.
-- **A diagnostic network log:** a record of the app's recent requests to your server, kept on your device so you can troubleshoot a connection. It is not sent anywhere.
 
 ## Connecting with a QR code
 
@@ -68,6 +72,10 @@ If an Apple Watch is paired with your iPhone, Loopback has an app on it that sho
 
 The list goes straight from your iPhone to your own watch, over the connection Apple provides between the two, and is kept by the watch app, which is where the complication reads it. The watch app sends nothing back, and nothing to anyone else.
 
+### Widgets
+
+The Next Run and Race Countdown widgets, on your Home Screen and Lock Screen, show your next planned sessions and the days left until your race, with its goal if you choose that. They draw from a short list the app writes on your phone: the one it hands the watch app, and your race with its goal. The widgets connect to nothing, read nothing from Apple Health and hold no sign-in, and the list is removed when you sign out. A widget on the Lock Screen can be read by anyone who can see your phone.
+
 ### AI coaching
 
 The app itself does not send data to any AI provider. The Loopback Server can expose your data to an AI assistant that you, or your server's operator, choose to connect to it. If you do that, the data the assistant requests is processed by that assistant's provider under their terms. The domain choices you make in the app are passed to your server so that it can limit what the coach is offered, but the server operator ultimately controls what the server does.
@@ -92,7 +100,7 @@ If you contact the developer for support, by email or through a GitHub issue, th
 - **On your phone:** signing out in the app removes your access token. Deleting the app removes everything it stored on the device.
 - **On your Apple Watch:** when you sign out on your iPhone, the app tells the watch app to remove its list of planned runs, which happens the next time the two are in touch. Deleting the watch app removes the list too.
 - **In Apple Health:** the app does not change or delete your Health data. You can withdraw the app's access at any time in the Health app under Sharing, or in iOS Settings.
-- **On your server:** data already synced stays on your Loopback Server until it is deleted there. Turning a domain off in the app stops further syncing of that domain. Deleting what is already stored is done on the server, by you or its operator.
+- **On your server:** data already synced stays on your Loopback Server until it is deleted there, apart from the readings you delete in Apple Health, as described above. Turning a domain off in the app stops further syncing of that domain. Deleting what is already stored is done on the server, by you or its operator.
 
 Because the developer holds no data about you, there is nothing for the developer to export, correct or erase. Requests about data on a server should go to the person who operates it.
 
