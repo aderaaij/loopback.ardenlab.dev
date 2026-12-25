@@ -127,6 +127,7 @@ repository.
 | `loop.mp4` | The frame in "How it works" | A 12-second lap that repeats, 1920 × 1080, no audio |
 | `loop-square.mp4` | The same frame at 640 pixels and narrower | Its square cut, 1080 × 1080, whose words stay readable on a phone |
 | `film.mp4` | The same frame, after "Watch the film" | The film, 70 seconds, 1920 × 1080, with its music |
+| `self-hosted.mp4` | On no page: the server's README links to the file | The film for people who host their own services, 52 seconds, 1920 × 1080, with its music |
 
 Each is the film's master at 30 frames a second with the film grain taken out, which is
 most of what makes it small:
@@ -135,7 +136,7 @@ most of what makes it small:
 # A loop: no audio, and one keyframe for the whole lap.
 ffmpeg -i MASTER.mp4 -vf fps=30,hqdn3d=3:2:6:4 -an -c:v libx264 -preset veryslow -crf 28 \
   -g 360 -keyint_min 360 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart public/video/loop.mp4
-# The film: the same picture settings, a keyframe every five seconds, and the music.
+# A film: the same picture settings, a keyframe every five seconds, and the music.
 ffmpeg -i MASTER.mp4 -i MUSIC.wav -map 0:v -map 1:a -vf fps=30,hqdn3d=3:2:6:4 -c:v libx264 \
   -preset veryslow -crf 28 -g 150 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/video/film.mp4
 ```
