@@ -18,6 +18,8 @@ script using [Motion](https://motion.dev).
   without it.
 - `src/scripts/film.ts` plays the film in "How it works" on the landing page. Without it
   the frame keeps its still and "Watch the film" opens the film's file.
+- `src/worker.ts` is the only code that runs on Cloudflare. It answers requests for
+  `/video/*` so that a browser can ask for part of a film; see "The film" below.
 - `src/assets/` holds images Astro resizes at build time: the app screenshots and the
   still frames shown before a clip plays.
 - `public/` holds files served as they are (fonts, logo, icons, video).
@@ -73,7 +75,8 @@ npm run deploy
 ```
 
 Either way it deploys to Cloudflare Workers static assets with `loopback.ardenlab.dev`
-as a custom domain (see `wrangler.jsonc`).
+as a custom domain (see `wrangler.jsonc`). Every address is served as a static asset
+except `/video/*`, which goes through `src/worker.ts`.
 
 ## Screenshots and footage
 
@@ -144,6 +147,19 @@ jump when the loop starts over its still. Take them again after a new encode:
 
 ```sh
 ffmpeg -i public/video/loop.mp4 -vf "select=eq(n\,30)" -frames:v 1 -q:v 2 src/assets/posters/loop.jpg
+```
+
+Cloudflare serves a Worker's static assets whole, whatever part of a file a browser asks
+for. With that, nobody can jump about in the film: Chrome starts it again from the
+beginning, and Safari asks for a part before it plays a video and has been known to refuse
+a server that sends the whole file (the loop did play in the iOS simulator's Safari). So
+`wrangler.jsonc` sends `/video/*` through `src/worker.ts`, which hands out the part asked
+for. `npm run preview` serves the site as Cloudflare does, the Worker included; `npm run
+dev` answers for parts of a file by itself, so a film that jumps there says nothing about
+the deployed site. To check the deployed site, ask for two bytes and expect a 206:
+
+```sh
+curl -s -o /dev/null -w "%{http_code}\n" -H "Range: bytes=0-1" https://loopback.ardenlab.dev/video/film.mp4
 ```
 
 The loop plays only while it is on screen and has a button to pause it. Under
