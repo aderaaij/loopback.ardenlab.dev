@@ -16,6 +16,8 @@ script using [Motion](https://motion.dev).
 - `src/scripts/motion.ts` does the entrance and scroll animation and plays the background
   footage. It is skipped under `prefers-reduced-motion`, and the pages are complete
   without it.
+- `src/scripts/film.ts` plays the film in "How it works" on the landing page. Without it
+  the frame keeps its still and "Watch the film" opens the film's file.
 - `src/assets/` holds images Astro resizes at build time: the app screenshots and the
   still frames shown before a clip plays.
 - `public/` holds files served as they are (fonts, logo, icons, video).
@@ -109,6 +111,45 @@ ffmpeg -ss START -t 9 -i source.mp4 -filter_complex "[0:v]fps=24,scale=1280:-2,s
 A clip's poster in `src/assets/posters/` is a frame taken from the finished file. Clips
 play only while on screen, and not at all under `prefers-reduced-motion` or with data
 saving on, where the poster shows instead.
+
+### The film
+
+The film in "How it works" is Loopback's own, not stock footage: an animation of the loop
+with a made-up athlete and made-up runs, and music synthesised for it, so nothing in it
+needs a licence. It is rendered from the films project, which is kept outside this
+repository.
+
+| File | Where | What |
+| --- | --- | --- |
+| `loop.mp4` | The frame in "How it works" | A 12-second lap that repeats, 1920 × 1080, no audio |
+| `loop-square.mp4` | The same frame at 640 pixels and narrower | Its square cut, 1080 × 1080, whose words stay readable on a phone |
+| `film.mp4` | The same frame, after "Watch the film" | The film, 70 seconds, 1920 × 1080, with its music |
+
+Each is the film's master at 30 frames a second with the film grain taken out, which is
+most of what makes it small:
+
+```sh
+# A loop: no audio, and one keyframe for the whole lap.
+ffmpeg -i MASTER.mp4 -vf fps=30,hqdn3d=3:2:6:4 -an -c:v libx264 -preset veryslow -crf 28 \
+  -g 360 -keyint_min 360 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart public/video/loop.mp4
+# The film: the same picture settings, a keyframe every five seconds, and the music.
+ffmpeg -i MASTER.mp4 -i MUSIC.wav -map 0:v -map 1:a -vf fps=30,hqdn3d=3:2:6:4 -c:v libx264 \
+  -preset veryslow -crf 28 -g 150 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/video/film.mp4
+```
+
+The loop starts one second in (the `#t=1` on its address in `src/pages/index.astro`), on
+the frame where the coach writes the plan. The stills in `src/assets/posters/` (`loop.jpg`
+and `loop-square.jpg`) are that same frame of the finished files, so the picture does not
+jump when the loop starts over its still. Take them again after a new encode:
+
+```sh
+ffmpeg -i public/video/loop.mp4 -vf "select=eq(n\,30)" -frames:v 1 -q:v 2 src/assets/posters/loop.jpg
+```
+
+The loop plays only while it is on screen and has a button to pause it. Under
+`prefers-reduced-motion`, with data saving on, or on a phone that refuses to start a video
+by itself, the still shows and the loop waits for "Play the loop". The film is not loaded
+until someone asks for it.
 
 ## Notes
 
