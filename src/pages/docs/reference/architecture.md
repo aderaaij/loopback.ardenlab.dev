@@ -55,6 +55,8 @@ The server is built with FastAPI, SQLAlchemy and Alembic on Python, with Postgre
 
 Changes to a workout that is already on the watch travel the same road. The coach files an edit or a delete, the server keeps it as a pending action, and the app applies it to the watch on its next sync.
 
+A workout can also come in without the phone: the dashboard [imports FIT and GPX files](/docs/import/).
+
 A missed session is noticed by the app, which asks why and lets you move or skip it. The answer is stored on the server, where the coach finds it.
 
 ## What is stored
