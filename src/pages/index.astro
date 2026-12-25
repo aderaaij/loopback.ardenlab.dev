@@ -3,6 +3,8 @@ import { getImage } from "astro:assets";
 import Phone from "../components/Phone.astro";
 import Base from "../layouts/Base.astro";
 import duskPoster from "../assets/posters/dusk.jpg";
+import loopSquareStill from "../assets/posters/loop-square.jpg";
+import loopStill from "../assets/posters/loop.jpg";
 import trackPoster from "../assets/posters/track.jpg";
 import plannedWorkout from "../assets/screens/planned-workout.png";
 import run from "../assets/screens/run.png";
@@ -13,6 +15,10 @@ import trendsFuel from "../assets/screens/trends-fuel.png";
 // The clips in public/video sit behind a dark scrim, so their still frames can be small.
 const poster = async (src: ImageMetadata) => (await getImage({ src, width: 1280, format: "webp", quality: 60 })).src;
 const posters = { dusk: await poster(duskPoster), track: await poster(trackPoster) };
+
+// The film's stills are the picture itself wherever the loop does not play, so they keep more of it.
+const still = async (src: ImageMetadata) => (await getImage({ src, format: "webp", quality: 80 })).src;
+const stills = { loop: await still(loopStill), loopSquare: await still(loopSquareStill) };
 
 const screens = [
   {
@@ -141,6 +147,49 @@ const structuredData = {
     <section class="wrap section" aria-labelledby="loop-title">
       <p class="label" data-reveal>How it works</p>
       <h2 data-reveal id="loop-title">From the coach to your watch and back again.</h2>
+      <div class="film" data-film data-reveal>
+        <div class="film-frame">
+          <picture>
+            <source media="(max-width: 640px)" srcset={stills.loopSquare} width="1080" height="1080" />
+            <img
+              src={stills.loop}
+              width="1920"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+              alt="A running track with four stops on it: the coach, the server, the iPhone and the Apple Watch. A planned workout sets off from the coach, under the words: Your coach writes the plan. Claude or ChatGPT."
+            />
+          </picture>
+          <video
+            class="film-loop"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            tabindex="-1"
+            data-wide="/video/loop.mp4#t=1"
+            data-square="/video/loop-square.mp4#t=1"></video>
+          <video
+            class="film-full"
+            controls
+            playsinline
+            preload="none"
+            aria-label="The Loopback film: 70 seconds of animation with music and no speech."
+            hidden
+          >
+            <source src="/video/film.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="film-bar">
+          <a class="button film-play" href="/video/film.mp4">
+            <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14Z"></path></svg>
+            <span>Watch the film</span>
+          </a>
+          <span class="film-note">70 seconds, with sound</span>
+          <button class="film-hold" type="button" hidden>Pause the loop</button>
+        </div>
+      </div>
       <svg class="track" viewBox="0 0 960 140" aria-hidden="true" data-reveal>
         <path class="track-base" d="M70 10 H890 A60 60 0 0 1 890 130 H70 A60 60 0 0 1 70 10 Z"></path>
         <path class="track-progress" pathLength="1" d="M70 10 H890 A60 60 0 0 1 890 130 H70 A60 60 0 0 1 70 10 Z"></path>
@@ -283,4 +332,8 @@ const structuredData = {
       </div>
     </section>
   </main>
+
+  <script>
+    import "../scripts/film.ts";
+  </script>
 </Base>
