@@ -301,6 +301,18 @@ code {
   background: #ff7d55;
   color: #1a0d06;
 }
+/* Apple's badge as Apple supplies it, as high as the button beside it. Apple's
+   rules for it: no restyling and no motion, at least 40px high, and a quarter
+   of its height kept clear around it, which the gap of .actions just covers. */
+.store-badge {
+  display: inline-flex;
+  border-radius: 8px;
+}
+.store-badge img {
+  display: block;
+  width: auto;
+  height: 46px;
+}
 
 .section {
   padding-top: clamp(48px, 8vw, 88px);
