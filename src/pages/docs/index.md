@@ -18,7 +18,7 @@ There is no hosted version and no Loopback account. Everything you sign in to is
 ## What you need
 
 - **A machine that stays on**, to run the server: a home server, a NAS or a VPS. It needs Docker with Docker Compose 2.24 or newer. The server's image is built for Intel/AMD and ARM machines (amd64 and arm64).
-- **An iPhone with iOS 26.** The app installs from the [TestFlight beta](https://testflight.apple.com/join/fV73tucs).
+- **An iPhone with iOS 26.** The app installs from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252).
 - **An Apple Watch**, to get the planned workouts on your wrist and to record your runs.
 - **An AI assistant that can use a connector you add yourself.** Loopback has no AI of its own: the coach is the assistant you already use. Claude and ChatGPT both sign in to the server; other tools that speak MCP connect with a token.
 - **A way for the phone to reach the server when you are out.** That is either Tailscale, which needs no domain and no open ports, or a domain name pointing at a server with a public address. [Step 2](/docs/reach/) helps you choose. To try things out at home you can skip this.
