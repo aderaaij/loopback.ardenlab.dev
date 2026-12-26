@@ -184,3 +184,7 @@ until someone asks for it.
 - Fonts in `public/fonts/` are Space Grotesk, Hanken Grotesk and JetBrains Mono, each
   under the SIL Open Font License 1.1.
 - The name Loopback and the logo are not covered by the app's MIT licence.
+- `public/badges/download-on-the-app-store.svg` is Apple's badge, unchanged, from Apple's
+  [App Store marketing tools](https://developer.apple.com/app-store/marketing/guidelines/).
+  Apple's guidelines on that page say how it may be used: one badge per page, at least
+  40 px high, a quarter of its height kept clear around it, and no restyling or motion.
