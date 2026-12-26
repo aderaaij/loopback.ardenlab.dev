@@ -7,7 +7,7 @@ path: /docs/iphone/
 
 ## 1. Install the app
 
-Loopback for iPhone needs iOS 26. Install it from the [TestFlight beta](https://testflight.apple.com/join/fV73tucs). Beta builds install through Apple's TestFlight app, and the page behind the link says how to get it.
+Loopback for iPhone needs iOS 26. Install it from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252).
 
 ## 2. Make sure the phone can reach the server
 

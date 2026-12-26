@@ -18,7 +18,7 @@ If the dashboard is open on this same phone, go back to it and touch and hold **
 
 ## If it isn't yet
 
-Install Loopback from the [TestFlight beta](https://testflight.apple.com/join/fV73tucs), then scan the code from the app's sign-in screen. A code works once and for five minutes, so show a new one in the dashboard: **Settings → Phone app → Show QR code**.
+Install Loopback from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252), then scan the code from the app's sign-in screen. A code works once and for five minutes, so show a new one in the dashboard: **Settings → Phone app → Show QR code**.
 
 ## What this page was sent
 

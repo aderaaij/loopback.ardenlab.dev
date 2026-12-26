@@ -28,7 +28,7 @@ If you would rather not post publicly, email [loopback@ardenlab.dev](mailto:loop
 
 Loopback connects to a server that someone runs, often at home. Whoever runs yours gives you an invitation link, and these have to be in place before that link opens:
 
-- **An iPhone with Loopback on it**, from the [TestFlight beta](https://testflight.apple.com/join/fV73tucs).
+- **An iPhone with Loopback on it**, from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252).
 - **A way to the server from each device you use.** That is the phone, and a computer if you open the invitation or approve an AI assistant there. Ask whoever runs the server which of these applies:
   - A public address (most servers with a domain name of their own): nothing more.
   - Tailscale (the address ends in `.ts.net` or starts with `100.`): the Tailscale app installed, signed in with the account that was invited to the network, and switched on.
@@ -80,4 +80,4 @@ Sign out to remove your access token from the phone, or delete the app to remove
 
 ## TestFlight builds
 
-If you installed Loopback through TestFlight, you can also send feedback from the TestFlight app. Beta builds expire after 90 days; update from TestFlight when a new build is offered.
+New builds reach the [TestFlight beta](https://testflight.apple.com/join/fV73tucs) before they reach the App Store. If you installed Loopback through TestFlight, you can also send feedback from the TestFlight app. Beta builds expire after 90 days; update from TestFlight when a new build is offered.
