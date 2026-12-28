@@ -5,10 +5,10 @@ description: What the Loopback iOS app reads from Apple Health, where it sends i
 path: /privacy/
 label: Loopback – Running Coach for iOS
 heading: Privacy Policy
-effective: 25 December 2026
+effective: 28 December 2026
 ---
 
-<div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking. If you wear an Apple Watch, your next planned runs are also shown there, handed over by your own iPhone.</p></div>
+<div class="summary"><p>Loopback sends your health and training data to one place: the server you connect the app to, by typing its address or by scanning the QR code it shows you. That server is run by you, or by someone you trust, and not by the developer. The developer of Loopback receives none of your data, and the app contains no analytics, advertising or tracking. If you wear an Apple Watch, your next planned runs are also shown there, handed over by your own iPhone. If you use the app without a server, it sends your data nowhere at all: what you take to an AI assistant, you copy there yourself.</p></div>
 
 ## Who this policy covers
 
@@ -49,6 +49,15 @@ Instead of typing, you can connect the app by scanning the QR code your server's
 - **What the code holds:** your server's address, your username and a one-time code. The app shows you the address and the account, and when you confirm, sends the one-time code to your server to sign in. As with a password, the access token your server returns is stored in the iOS Keychain.
 - **The link in the code:** the QR code is written as a link to this website, so that iOS opens it in Loopback and in no other app. If it is opened on a device without the app, the browser loads a page of this site that explains how to install it. The server address, username and one-time code come after the `#` in that link, a part browsers do not send, so this site does not receive them.
 
+## Using the app without a server
+
+You can use the app without connecting it to a server. It then keeps your training plan on your iPhone, and there is no server, yours or the developer's, behind it.
+
+- **What is kept on your phone:** your plan and its sessions, and what you told the app: your answers during setup with your year of birth and your age, time away, and why you missed or changed a run. Of each run the app has read from Apple Health it keeps a short record: when it was, how long and how far, the effort you rated it, its split times with their heart rate, and the session it counted for. All of it is in a file on your iPhone, which is deleted when you sign out.
+- **Nothing is sent:** the app reads Apple Health as described above, to show you your runs and to write the texts below, and sends none of it anywhere.
+- **Texts for your assistant:** the app can write a text that asks an AI assistant for a training plan, a text that brings the assistant up to date while a plan runs, and a text about one run. They hold what you told the app, your plan and what became of its sessions, and figures of your runs from Apple Health: days, distances, times and paces, the average heart rate and the effort you rated, and for a single run its steps, its splits and the time in each heart rate zone. No route and no place is in them. The app shows you the text and does nothing else with it: it leaves your phone only when you copy or share it yourself. What you paste into an assistant is processed by the company behind that assistant, under its terms.
+- **The plan you bring back:** you paste the plan your assistant wrote into the app, where it is read and kept on your phone. Its sessions go to the Workout app on your Apple Watch, as they do with a server.
+
 ## Sharing a run as a picture
 
 You can turn a finished run into a picture and share it from the run's screen.
@@ -62,7 +71,7 @@ You can turn a finished run into a picture and share it from the run's screen.
 
 ## Where your data goes
 
-The app sends the data above to the Loopback Server at the address you configured, except for what is described as staying on your phone. The one other place anything goes is your own Apple Watch, as described below. The developer does not operate that server and has no access to it or to your data. There is no developer-run cloud service, account system or backup behind the app.
+The app sends the data above to the Loopback Server at the address you configured, except for what is described as staying on your phone. Used without a server, it sends the data nowhere. The one other place anything goes is your own Apple Watch, as described below. The developer does not operate that server and has no access to it or to your data. There is no developer-run cloud service, account system or backup behind the app.
 
 The app does not store your Apple Health data in iCloud.
 
@@ -98,6 +107,7 @@ If you contact the developer for support, by email or through a GitHub issue, th
 ## How long data is kept, and how to delete it
 
 - **On your phone:** signing out in the app removes your access token. Deleting the app removes everything it stored on the device.
+- **Without a server:** signing out removes your plan, and everything else the app kept for it, from your phone. Nothing was stored anywhere else.
 - **On your Apple Watch:** when you sign out on your iPhone, the app tells the watch app to remove its list of planned runs, which happens the next time the two are in touch. Deleting the watch app removes the list too.
 - **In Apple Health:** the app does not change or delete your Health data. You can withdraw the app's access at any time in the Health app under Sharing, or in iOS Settings.
 - **On your server:** data already synced stays on your Loopback Server until it is deleted there, apart from the readings you delete in Apple Health, as described above. Turning a domain off in the app stops further syncing of that domain. Deleting what is already stored is done on the server, by you or its operator.
