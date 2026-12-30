@@ -20,6 +20,7 @@ export const groups: DocGroup[] = [
     pages: [
       { href: "/docs/", title: "Overview" },
       { href: "/docs/demo/", title: "Try it with demo data" },
+      { href: "/docs/without-a-server/", title: "Try the app without a server" },
     ],
   },
   {

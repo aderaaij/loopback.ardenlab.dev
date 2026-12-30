@@ -9,6 +9,12 @@ path: /docs/iphone/
 
 Loopback for iPhone needs iOS 26. Install it from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252).
 
+<div class="note">
+
+**Already using the app without a server?** Sign out of that first, under **Settings → Without a Server**. [Moving to a server](/docs/without-a-server/#moving-to-a-server) says what comes along and what does not.
+
+</div>
+
 ## 2. Make sure the phone can reach the server
 
 Open your dashboard's address in Safari on the phone. If the sign-in page appears, the app will get there too.
@@ -22,7 +28,7 @@ If it does not:
 ## 3. Scan the QR code
 
 1. On a computer, open the dashboard as yourself (not as `admin`) and go to **Settings → Phone app → Show QR code**. The same button is on the Welcome page.
-2. On the phone, open Loopback and tap **Scan QR Code** on the sign-in screen. Allow the camera when iOS asks.
+2. On the phone, open Loopback and choose **Set Up with a Server**. On the sign-in screen that follows, tap **Scan QR Code**. Allow the camera when iOS asks.
 3. Point the phone at the code. The app shows the account and the server it is about to connect to. Tap **Connect**.
 
 ![The dashboard's Connect the phone app dialog: a QR code, how long it is good for, and the server address the phone will use.](../../assets/docs/phone-qr.png)

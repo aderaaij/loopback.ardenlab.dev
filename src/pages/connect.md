@@ -12,13 +12,13 @@ noindex: true
 
 ## If Loopback is on this phone
 
-Open Loopback, tap **Scan QR Code** on the sign-in screen and point it at the code in your server's dashboard.
+Open Loopback. If it opens on its two ways in, choose **Set Up with a Server**. Then tap **Scan QR Code** on the sign-in screen and point it at the code in your server's dashboard.
 
 If the dashboard is open on this same phone, go back to it and touch and hold **Open in Loopback on this phone**, then choose **Open in "Loopback"**.
 
 ## If it isn't yet
 
-Install Loopback from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252), then scan the code from the app's sign-in screen. A code works once and for five minutes, so show a new one in the dashboard: **Settings → Phone app → Show QR code**.
+Install Loopback from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252), choose **Set Up with a Server** and scan the code from the sign-in screen. A code works once and for five minutes, so show a new one in the dashboard: **Settings → Phone app → Show QR code**.
 
 ## What this page was sent
 

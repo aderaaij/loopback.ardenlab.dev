@@ -15,9 +15,11 @@ Loopback has three parts, and you connect them in this order.
 
 There is no hosted version and no Loopback account. Everything you sign in to is on your own server.
 
+Not ready to run a server? The iPhone app also works without one, with your plan kept on the iPhone: [Try the app without a server](/docs/without-a-server/).
+
 ## What you need
 
-- **A machine that stays on**, to run the server: a home server, a NAS or a VPS. It needs Docker with Docker Compose 2.24 or newer. The server's image is built for Intel/AMD and ARM machines (amd64 and arm64).
+- **A machine that stays on**, to run the server: a home server, a NAS or a VPS. It needs Docker with Docker Compose 2.24 or newer. The server's image is built for Intel/AMD and ARM machines (amd64 and arm64). No machine of your own? The server's README has a way to [host it on Railway or Render](https://github.com/aderaaij/loopback-training-server#hosting-on-railway-or-render), which costs money every month and which nobody has reported trying yet.
 - **An iPhone with iOS 26.** The app installs from the [App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252).
 - **An Apple Watch**, to get the planned workouts on your wrist and to record your runs.
 - **An AI assistant that can use a connector you add yourself.** Loopback has no AI of its own: the coach is the assistant you already use. Claude and ChatGPT both sign in to the server; other tools that speak MCP connect with a token.

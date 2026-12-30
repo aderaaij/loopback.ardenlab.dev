@@ -7,7 +7,7 @@ label: Loopback – Running Coach for iOS
 heading: Support
 ---
 
-<div class="summary"><p>Loopback is a client for a server you host yourself. If you don't have a Loopback Server yet, start with the <a href="/docs/">setup guide</a>. The app cannot be used without one.</p></div>
+<div class="summary"><p>Loopback is a client for a server you host yourself. If you don't have a Loopback Server yet, start with the <a href="/docs/">setup guide</a>, or <a href="/docs/without-a-server/">try the app without one</a> first.</p></div>
 
 ## Report a problem or ask a question
 
@@ -23,6 +23,12 @@ It helps to include your iOS version, the app version and your server version. P
 If you would rather not post publicly, email [loopback@ardenlab.dev](mailto:loopback@ardenlab.dev).
 
 ## Common questions
+
+### I don't have a server
+
+You can try the app without one. Choose **Try Without a Server** on its first screen: your plan is then kept on your iPhone, and you carry it between the app and your AI assistant yourself, by copy and paste. [Try the app without a server](/docs/without-a-server/) says what that takes, what it leaves out and how to move to a server later.
+
+To run a server of your own, start with the [setup guide](/docs/). It opens from the app as well: **Server Setup Guide** is on the first screen, on the sign-in screen and in Settings.
 
 ### What I need before I start
 
@@ -48,7 +54,7 @@ If the invitation link does not load at all, it is the second point: the page be
 
 ### Connecting with a QR code
 
-In your server's dashboard, open **Settings → Phone app → Show QR code**. In the app, tap **Scan QR Code** on the sign-in screen and point the phone at the code. The app shows the account and the server it is about to connect to, and connects when you confirm.
+In your server's dashboard, open **Settings → Phone app → Show QR code**. In the app, choose **Set Up with a Server** if it opens on its two ways in, then tap **Scan QR Code** on the sign-in screen and point the phone at the code. The app shows the account and the server it is about to connect to, and connects when you confirm.
 
 - A code works once and for five minutes. If the app says it has expired, choose **New code** in the dashboard and scan again.
 - The phone connects to the address shown under the code, so it has to be able to reach it. If the dashboard is open at `localhost`, enter the server's address on your network there.
